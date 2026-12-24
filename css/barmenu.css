@@ -1,0 +1,67 @@
+/* ─── DRINK MENU ─── */
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;          /* single column on phones */
+    gap: 14px;
+    max-width: 760px;
+}
+
+.drink {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 22px 24px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+}
+
+/* stagger the fade-in so drinks appear one after another */
+.drink:nth-child(1) { animation-delay: 0.15s; }
+.drink:nth-child(2) { animation-delay: 0.25s; }
+.drink:nth-child(3) { animation-delay: 0.35s; }
+.drink:nth-child(4) { animation-delay: 0.45s; }
+.drink:nth-child(5) { animation-delay: 0.55s; }
+.drink:nth-child(6) { animation-delay: 0.65s; }
+
+.drink-name {
+    font-family: var(--font-cons);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+.drink-desc {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.75;
+}
+
+/* two columns once there's room (tablets / desktop) */
+@media (min-width: 700px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* phone tweaks: tighter top spacing, slightly larger tap-friendly text */
+@media (max-width: 640px) {
+    .page-content {
+        padding-top: 96px;
+    }
+
+    .drink {
+        padding: 20px;
+    }
+
+    .drink-name {
+        font-size: 18px;
+    }
+
+    .drink-desc {
+        font-size: 13.5px;
+    }
+}

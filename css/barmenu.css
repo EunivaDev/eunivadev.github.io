@@ -192,21 +192,6 @@
     .shots-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* optional add-on line */
-.recipe-list li.optional {
-    margin-top: 6px;
-    padding-top: 10px;
-    border-top: 1px dashed var(--border);
-    font-style: italic;
-}
-
-.recipe-list li.optional::before {
-    content: '+';
-    top: 10px;                    /* lines the + up after the added padding */
-    color: #00d4a0;               /* amber, so it differs from the green ingredients */
-    font-style: normal;
-    font-weight: 700;
-}
 
 .opt-tag {
     display: inline-block;
@@ -247,18 +232,29 @@
     font-weight: 700;
 }
 
+/* optional add-ons: "+ text" lines */
 .optional-list {
+    list-style: none;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 6px;
 }
 
-.opt-item {
+.optional-list li {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 12.5px;
     font-style: italic;
     color: var(--muted);
-    border: 1px dashed rgba(240, 165, 0, 0.5);
-    padding: 3px 10px;
-    border-radius: 20px;
+    line-height: 1.6;
+    padding-left: 14px;
+    position: relative;
+}
+
+.optional-list li::before {
+    content: '+';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-style: normal;
+    font-weight: 700;
 }

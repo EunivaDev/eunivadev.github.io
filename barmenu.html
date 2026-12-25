@@ -22,14 +22,30 @@
 
         <div class="page-header">
             <div class="page-tag">Menu</div>
-            <h1 class="page-title">Tonight's<br /><em>potions.</em></h1>
+            <h1 class="page-title">Tonight's<br /><em>concoctions.</em></h1>
             <p class="page-desc">Pick your poison. Tell the bartender which one you'd like.</p>
         </div>
 
         <!--
         ── HOW TO ADD A DRINK ───────────────────────────
-        Copy a <div class="drink"> block below, paste it
-        in the grid, then change the name and description.
+            <div class="drink">
+                <div class="drink-name">NAME</div>
+                <div class="drink-desc">DESCRIPTION.</div>
+
+                <details class="recipe">
+                    <summary>Recipe</summary>
+                    <ul class="recipe-list">
+                        <li>RECIPE1</li>
+                        <li>RECIPE2</li>
+                    </ul>
+                    <div class="recipe-optional">
+                        <div class="optional-label">Optional add-ons</div>
+                        <div class="optional-list">
+                            <span class="opt-item">ONLYIFNEEDED</span>
+                        </div>
+                    </div>
+                </details>
+            </div>  
         ──────────────────────────────────────────────── -->
 
         <!-- DRINKS ---------------- DRINKS ---------------- DRINKS ---------------- DRINKS ---------------- DRINKS ---------------- DRINKS ---------------- DRINKS ---------------- DRINKS ---------------- DRINKS -->
@@ -40,7 +56,7 @@
             <!-- Ivory Tide (Piña Colada) -->
             <div class="drink">
                 <div class="drink-name">Ivory Tide (Piña Colada)</div>
-                <div class="drink-desc">Sweet pineapple and velvety coconut with white rum. Creamy, tropical, and refreshing.</div>
+                <div class="drink-desc">The Piña Colada. A creamy tropical blend of pineapple, coconut, and white rum.</div>
 
                 <details class="recipe">
                     <summary>Recipe</summary>
@@ -63,11 +79,12 @@
                         <li>30 ml Kahlúa</li>
                         <li>30 ml Baileys</li>
                         <li>30 ml half-and-half</li>
-                        <li class="optional">
-                            1-2 drops peppermint extract
-                            <span class="opt-tag">+ Frosted</span>
-                        </li>
                     </ul>
+                    <div class="recipe-optional">
+                        <ul class="optional-list">
+                            <li>1-2 drops peppermint extract<span class="opt-tag">+ Frosted</span></li>
+                        </ul>
+                    </div>
                 </details>
             </div>    
             <!-- Elder Treant -->
@@ -86,10 +103,9 @@
                         <li>1 dash Angostura bitters</li>
                     </ul>
                     <div class="recipe-optional">
-                        <div class="optional-label">Optional add-ons</div>
-                        <div class="optional-list">
-                            <span class="opt-item">60 ml club soda</span>
-                        </div>
+                        <ul class="optional-list">
+                            <li>60 ml club soda</li>
+                        </ul>
                     </div>
                 </details>
             </div>    
@@ -106,19 +122,18 @@
                         <li>1 packet hot chocolate mix</li>
                     </ul>
                     <div class="recipe-optional">
-                        <div class="optional-label">Optional add-ons</div>
-                        <div class="optional-list">
-                            <span class="opt-item">Whipped Cream</span>
-                            <span class="opt-item">Marshmallows</span>
-                            <span class="opt-item">Chocolate Shavings</span>
-                        </div>
+                        <ul class="optional-list">
+                            <li>whipped cream</li>
+                            <li>marshmallows</li>
+                            <li>chocolate shavings</li>
+                        </ul>
                     </div>
                 </details>
             </div>
-            <!-- Sunstone (Margarita) -->
+            <!-- Sunstone -->
             <div class="drink">
-                <div class="drink-name">Sunstone (Margarita)</div>
-                <div class="drink-desc">Bright lime and fragrant orange with a crisp agave finish.</div>
+                <div class="drink-name">Sunstone <span class="drink-tag">+ Infernal</span></div>
+                <div class="drink-desc">The Margarita. Bright lime and fragrant orange with a crisp agave finish.</div>
 
                 <details class="recipe">
                     <summary>Recipe</summary>
@@ -128,11 +143,10 @@
                         <li>30 ml lime juice</li>
                     </ul>
                     <div class="recipe-optional">
-                        <div class="optional-label">Optional enchantment</div>
-                        <div class="optional-list">
-                            <span class="opt-item">Inferno - jalapeño</span>
-                            <span class="opt-item">Salted rim</span>
-                        </div>
+                        <ul class="optional-list">
+                            <li>jalapeño<span class="opt-tag">+ Infernal</span></li>
+                            <li>Salted rim</li>
+                        </ul>
                     </div>
                 </details>
             </div>   
@@ -166,7 +180,26 @@
                     </ul>
                 </details>
             </div>   
+            <!-- Amberstone (Old Fashioned) -->
+            <div class="drink">
+                <div class="drink-name">Amberstone (Old Fashioned)</div>
+                <div class="drink-desc">Bold bourbon with notes of oak, caramel, and aromatic spice. Rich and warming.</div>
 
+                <details class="recipe">
+                    <summary>Recipe</summary>
+                    <ul class="recipe-list">
+                        <li>60 ml bourbon</li>
+                        <li>7.5 ml demerara syrup</li>
+                        <li>2 dashes bitters</li>
+                    </ul>
+                    <div class="recipe-optional">
+                        <ul class="optional-list">
+                            <li>orange peel</li>
+                            <li>maraschino cherry</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>   
 
             
 

@@ -222,3 +222,43 @@
     border-radius: 20px;
     margin-left: 6px;
 }
+
+/* optional add-ons section */
+.recipe-optional {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+}
+
+.optional-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #f0a500;
+    margin-bottom: 10px;
+}
+
+.optional-label::before {
+    content: '+';
+    font-weight: 700;
+}
+
+.optional-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.opt-item {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-style: italic;
+    color: var(--muted);
+    border: 1px dashed rgba(240, 165, 0, 0.5);
+    padding: 3px 10px;
+    border-radius: 20px;
+}

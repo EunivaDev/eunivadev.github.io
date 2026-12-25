@@ -3,6 +3,7 @@
     display: grid;
     grid-template-columns: 1fr;          /* single column on phones */
     gap: 14px;
+    align-items: start;
     max-width: 760px;
 }
 
@@ -12,6 +13,7 @@
     border-left: 3px solid var(--accent);
     border-radius: 8px;
     padding: 22px 24px;
+    padding-bottom: 12px;
     opacity: 0;
     animation: fadeUp 0.5s ease forwards;
 }
@@ -40,6 +42,20 @@
     line-height: 1.75;
 }
 
+.drink-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    background: var(--accent-dim);
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
 /* two columns once there's room (tablets / desktop) */
 @media (min-width: 700px) {
     .menu-grid {
@@ -64,4 +80,145 @@
     .drink-desc {
         font-size: 13.5px;
     }
+}
+
+/* ─── RECIPE DROPDOWN ─── */
+
+.recipe {
+    margin-top: 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+}
+
+.recipe summary {
+    cursor: pointer;
+    list-style: none;                 /* hides the default triangle */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;                   /* bigger tap target on phones */
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    user-select: none;
+    transition: color 0.2s;
+}
+
+.recipe summary::-webkit-details-marker { display: none; }
+
+.recipe summary::before {
+    content: '›';
+    font-size: 16px;
+    line-height: 1;
+    transition: transform 0.25s ease;
+}
+
+.recipe summary:hover,
+.recipe[open] summary { color: var(--accent); }
+
+.recipe[open] summary::before { transform: rotate(90deg); }
+
+.recipe-list {
+    list-style: none;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    animation: fadeUp 0.3s ease;
+}
+
+.recipe-list li {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.6;
+    padding-left: 14px;
+    position: relative;
+}
+
+.recipe-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+}
+
+/* ─── SHOTS ─── */
+.shots-note {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+.shots-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    max-width: 760px;
+}
+
+.shot-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+}
+
+.shot-group h3 {
+    font-family: var(--font-cons);
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.shot-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.shot {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+@media (min-width: 700px) {
+    .shots-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* optional add-on line */
+.recipe-list li.optional {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-style: italic;
+}
+
+.recipe-list li.optional::before {
+    content: '+';
+    top: 10px;                    /* lines the + up after the added padding */
+    color: #00d4a0;               /* amber, so it differs from the green ingredients */
+    font-style: normal;
+    font-weight: 700;
+}
+
+.opt-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-style: normal;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #00d4a0;
+    border: 1px dashed rgba(240, 165, 0, 0.5);
+    background: transparent;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-left: 6px;
 }
